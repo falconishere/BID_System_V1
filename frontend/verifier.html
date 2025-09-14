@@ -1,109 +1,118 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BID System - Verifier Dashboard</title>
+    <title>BID System - Verifier Portal</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.1/ethers.umd.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="verifier.css">
 </head>
 <body>
+    <div class="background-overlay"></div>
     <div class="container">
-        <div class="header">
-            <h1><span></span> BID Verifier</h1>
-            <p>Verification Dashboard - Check Identity Without Storing Documents</p>
-        </div>
-
-        <div class="content">
-            <!-- Wallet Connection Section -->
-            <div class="section">
-                <h3><span></span> Connect Wallet</h3>
-                <div id="wallet-status" class="info">Connect your wallet to start verifying identities</div>
-                <div class="wallet-info" id="wallet-info" style="display: none;">
-                    <strong>Connected Account:</strong> <span id="account-address"></span><br>
-                    <strong>Network:</strong> <span id="network-name"></span><br>
-                    <strong>Role:</strong> <span id="user-role">Identity Verifier</span>
-                </div>
-                <button onclick="connectWallet()">Connect Wallet</button>
-                <button onclick="switchToAmoy()">Switch to Polygon Amoy</button>
+        <header class="header">
+            <div class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5L12 1zm-1 6h2v6h-2V7zm0 8h2v2h-2v-2z"></path>
+                </svg>
+                <h1>BID VERIFIER</h1>
             </div>
+            <p class="subtitle">Public Identity Verification Portal</p>
+        </header>
 
-            <!-- Contract Connection -->
-            <div class="section">
-                <h3><span></span> Contract Connection</h3>
-                <div class="form-group">
-                    <label>BID Contract Address:</label>
-                    <input type="text" id="contract-address" placeholder="Paste deployed contract address here">
-                    <small>Get this from your deployment or Remix IDE</small>
-                </div>
-                <button onclick="loadContract()">Connect to Contract</button>
-                <div id="contract-status"></div>
-            </div>
-
-            <!-- Demo Scenario -->
-            <div class="demo-scenario">
-                <h3><span>🎯</span> Demo Scenario</h3>
-                <p><strong>Imagine you're:</strong> A bank, employer, or service provider who needs to verify someone's identity</p>
-                <p><strong>Traditional way:</strong> Ask user to upload ID documents (security risk!)</p>
-                <p><strong>BID way:</strong> Just check their wallet address on blockchain (no documents needed!)</p>
-            </div>
-
-            <!-- Single Verification Check -->
-            <div class="section">
-                <h3><span></span> Verify Single Identity</h3>
-                <div class="form-group">
-                    <label>User Wallet Address to Verify:</label>
-                    <input type="text" id="verify-address" placeholder="0x...">
-                </div>
-                <button onclick="verifySingleUser()"><span></span> Check Verification Status</button>
-                <div id="single-verification-result"></div>
-            </div>
-
-            <!-- Batch Verification -->
-            <div class="section">
-                <h3><span></span> Batch Verification (Multiple Users)</h3>
-                <div class="batch-section">
-                    <h4>Test Multiple Addresses at Once:</h4>
-                    <div id="batch-addresses">
-                        <div class="address-list">
-                            <input type="text" placeholder="0x742d35Cc6634C0532925a3b8D8C1C1b2c0b7c4d5" class="batch-address">
-                            <button onclick="removeBatchAddress(this)">Remove</button>
-                        </div>
+        <main class="content">
+            <!-- Wallet & Contract -->
+            <div class="card-deck">
+                <section class="card animated">
+                    <div class="card-header">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-8h10V8H12v2zm0 4h10v-2H12v2z"></path></svg>
+                        <h3>WALLET</h3>
                     </div>
-                    <button onclick="addBatchAddress()">+ Add Address</button>
-                    <button onclick="verifyBatchUsers()"><span></span> Check All Addresses</button>
-                </div>
-                <div id="batch-verification-results"></div>
+                    <div class="wallet-info" id="wallet-info" style="display: none;">
+                         <p><strong>Account:</strong> <span id="account-address"></span></p>
+                         <p><strong>Network:</strong> <span id="network-name"></span></p>
+                    </div>
+                    <div class="button-group">
+                        <button onclick="connectWallet()" id="connect-wallet-btn">
+                            <span class="btn-text">Connect</span>
+                            <span class="ripple"></span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="card animated">
+                    <div class="card-header">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M15 4v2h3v12h-3v2h5V4zM4 20h5v-2H6V6h3V4H4z"></path></svg>
+                        <h3>CONTRACT</h3>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="contract-address" placeholder="0x...">
+                    </div>
+                    <div class="button-group">
+                        <button onclick="loadContract()">
+                            <span class="btn-text">Load</span>
+                            <span class="ripple"></span>
+                        </button>
+                    </div>
+                </section>
             </div>
 
-            <!-- Quick Demo Addresses -->
-            <div class="section">
-                <h3><span></span> Quick Demo</h3>
-                <p>Use these pre-filled addresses for testing:</p>
-                <div style="display: grid; grid-template-columns: 1fr auto; gap: 10px; margin: 15px 0;">
-                    <input type="text" value="0x742d35Cc6634C0532925a3b8D5dFcDaEec7BEA50" readonly>
-                    <button onclick="quickCheck(this.previousElementSibling.value)">Quick Check</button>
+            <!-- Verification -->
+            <section class="card animated">
+                <div class="card-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path></svg>
+                    <h3>VERIFY IDENTITY</h3>
                 </div>
-                <div style="display: grid; grid-template-columns: 1fr auto; gap: 10px; margin: 15px 0;">
-                    <input type="text" value="0x8ba1f109551bD432803012645Ac136c7136BB53F" readonly>
-                    <button onclick="quickCheck(this.previousElementSibling.value)">Quick Check</button>
+                <p class="description">
+                    Check if a citizen's wallet address holds a valid, non-revoked government verification.
+                </p>
+                <div class="form-group">
+                    <label for="verify-address">Citizen Wallet Address</label>
+                    <input type="text" id="verify-address" placeholder="Enter wallet address to verify...">
                 </div>
-                <div style="display: grid; grid-template-columns: 1fr auto; gap: 10px; margin: 15px 0;">
-                    <input type="text" value="0xdD2FD4581271e230360230F9337D5c0430Bf44C0" readonly>
-                    <button onclick="quickCheck(this.previousElementSibling.value)">Quick Check</button>
+                <div class="button-group">
+                    <button onclick="verifySingleUser()">
+                        <span class="btn-text">Check Verification Status</span>
+                        <span class="ripple"></span>
+                    </button>
                 </div>
-            </div>
+            </section>
 
-            <!-- Transaction Status -->
-            <div id="transaction-status"></div>
+            <!-- Demo Info -->
+            <section class="card animated">
+                <div class="card-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"></path></svg>
+                    <h3>HOW IT WORKS</h3>
+                </div>
+                <p class="description">
+                    This portal allows anyone to verify a blockchain identity without needing access to private documents. It reads public data from the BID Registry contract.
+                </p>
+                <div class="demo-addresses">
+                    <p><strong>Test with these verified addresses:</strong></p>
+                    <div class="address-item" onclick="quickCheck('0x742d35Cc6634C0532925a3b8D5dFcDaEec7BEA50')">0x742d...ec7BEA50</div>
+                    <div class="address-item" onclick="quickCheck('0x8ba1f109551bD432803012645Ac136c7136BB53F')">0x8ba1...136BB53F</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Status/Notifications -->
+    <div id="modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div id="modal-header" class="modal-header">
+                <h4 id="modal-title"></h4>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modal-body" class="modal-body">
+            </div>
         </div>
     </div>
 
     <script>
-        // Contract ABI for verifier functions
         const CONTRACT_ABI = [
             "function isBIDValid(address user) external view returns (bool)",
             "function getBID(address user) external view returns (tuple(bytes32 hashedPersonalInfo, address issuer, uint256 timestamp, bool isValid, string metadataHash))",
@@ -111,284 +120,151 @@
             "function authorizedIssuers(address) external view returns (bool)"
         ];
 
-        let provider;
-        let signer;
-        let contract;
-        let userAccount;
+        let provider, signer, contract, userAccount;
 
-        // Connect to MetaMask
+        const walletInfoEl = document.getElementById('wallet-info');
+        const accountAddressEl = document.getElementById('account-address');
+        const networkNameEl = document.getElementById('network-name');
+        const connectWalletBtn = document.getElementById('connect-wallet-btn');
+        const modal = document.getElementById('modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+
         async function connectWallet() {
             try {
-                if (typeof window.ethereum !== 'undefined') {
-                    provider = new ethers.BrowserProvider(window.ethereum);
-                    await provider.send("eth_requestAccounts", []);
-                    signer = await provider.getSigner();
-                    userAccount = await signer.getAddress();
-                    
-                    const network = await provider.getNetwork();
-                    
-                    document.getElementById('wallet-status').className = 'status verified';
-                    document.getElementById('wallet-status').textContent = '✅ Wallet Connected - Ready to Verify Identities!';
-                    
-                    document.getElementById('account-address').textContent = userAccount;
-                    document.getElementById('network-name').textContent = network.name + ' (Chain ID: ' + network.chainId + ')';
-                    document.getElementById('wallet-info').style.display = 'block';
-                    
-                } else {
-                    showStatus('❌ MetaMask not found! Please install MetaMask to verify identities.', 'not-verified');
+                if (typeof window.ethereum === 'undefined') throw new Error("MetaMask not detected.");
+
+                provider = new ethers.BrowserProvider(window.ethereum);
+                await provider.send("eth_requestAccounts", []);
+                signer = await provider.getSigner();
+                userAccount = await signer.getAddress();
+                const network = await provider.getNetwork();
+
+                walletInfoEl.style.display = 'block';
+                accountAddressEl.textContent = `${userAccount.slice(0, 6)}...${userAccount.slice(-4)}`;
+                networkNameEl.textContent = network.name;
+                connectWalletBtn.querySelector('.btn-text').textContent = 'Connected';
+                connectWalletBtn.disabled = true;
+                
+                if (Number(network.chainId) !== 80002) {
+                     showModal('warning', 'Wrong Network', 'Please switch to Polygon Amoy to interact with the contract.');
                 }
+
             } catch (error) {
-                console.error(error);
-                showStatus('❌ Error connecting wallet: ' + error.message, 'not-verified');
+                showModal('error', 'Connection Failed', error.message);
             }
         }
 
-        // Switch to Polygon Amoy testnet
-        async function switchToAmoy() {
-            try {
-                await window.ethereum.request({
-                    method: 'wallet_switchEthereumChain',
-                    params: [{ chainId: '0x13882' }], // 80002 in hex
-                });
-            } catch (switchError) {
-                if (switchError.code === 4902) {
-                    try {
-                        await window.ethereum.request({
-                            method: 'wallet_addEthereumChain',
-                            params: [{
-                                chainId: '0x13882',
-                                chainName: 'Polygon Amoy Testnet',
-                                nativeCurrency: {
-                                    name: 'MATIC',
-                                    symbol: 'MATIC',
-                                    decimals: 18
-                                },
-                                rpcUrls: ['https://rpc-amoy.polygon.technology/'],
-                                blockExplorerUrls: ['https://amoy.polygonscan.com/']
-                            }]
-                        });
-                    } catch (addError) {
-                        console.error('Error adding network:', addError);
-                    }
-                }
-            }
-        }
-
-        // Load contract
         async function loadContract() {
+            const contractAddress = document.getElementById('contract-address').value;
+            if (!ethers.isAddress(contractAddress)) {
+                showModal('error', 'Invalid Address', 'Please enter a valid contract address.');
+                return;
+            }
+            // Use the provider for read-only access
+            contract = new ethers.Contract(contractAddress, CONTRACT_ABI, provider);
             try {
-                const contractAddress = document.getElementById('contract-address').value;
-                if (!contractAddress) {
-                    alert('Please enter contract address');
-                    return;
-                }
-
-                // Create read-only contract instance (verifiers don't need to sign transactions)
-                contract = new ethers.Contract(contractAddress, CONTRACT_ABI, provider);
-                
-                showStatus('✅ Connected to BID Registry! Ready to verify identities.', 'verified');
-                
+                // Check for a function that should exist, like owner()
+                await contract.owner();
+                showModal('success', 'Contract Loaded', `Successfully connected to BID Registry at ${contractAddress.slice(0,6)}...`);
             } catch (error) {
-                console.error(error);
-                showStatus('❌ Error connecting to contract: ' + error.message, 'not-verified');
+                showModal('error', 'Contract Load Failed', 'Could not connect. Ensure this is the correct address and you are on the Amoy network.');
             }
         }
 
-        // Verify single user
         async function verifySingleUser() {
+            if (!contract) {
+                showModal('error', 'Contract Not Loaded', 'Please connect to a contract first.');
+                return;
+            }
+            const userAddress = document.getElementById('verify-address').value;
+            if (!ethers.isAddress(userAddress)) {
+                showModal('error', 'Invalid Address', 'Please enter a valid citizen wallet address.');
+                return;
+            }
+
+            showModal('info', 'Verifying...', 'Checking the blockchain for verification status.');
+
             try {
-                if (!contract) {
-                    alert('Please connect to contract first');
-                    return;
-                }
-
-                const userAddress = document.getElementById('verify-address').value;
-                if (!userAddress) {
-                    alert('Please enter user address');
-                    return;
-                }
-
-                showStatus('🔄 Checking blockchain for verification...', 'info');
-
                 const isValid = await contract.isBIDValid(userAddress);
                 
-                let resultHtml = '';
-                
                 if (isValid) {
-                    try {
-                        const bidData = await contract.getBID(userAddress);
-                        const timestamp = new Date(Number(bidData.timestamp) * 1000);
-                        
-                        resultHtml = `
-                            <div class="verification-card verified">
-                                <h4 style="color: #2e7d32; margin-bottom: 15px;">✅ IDENTITY VERIFIED</h4>
-                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; font-size: 14px;">
-                                    <div>
-                                        <strong>Verified By:</strong><br>
-                                        <code style="background: #e8f5e8; padding: 5px; border-radius: 4px;">${bidData.issuer}</code>
-                                    </div>
-                                    <div>
-                                        <strong>Verification Date:</strong><br>
-                                        ${timestamp.toLocaleDateString()} at ${timestamp.toLocaleTimeString()}
-                                    </div>
-                                    <div>
-                                        <strong>Status:</strong><br>
-                                        <span style="color: #2e7d32;">✅ Active & Valid</span>
-                                    </div>
-                                    <div>
-                                        <strong>Metadata:</strong><br>
-                                        ${bidData.metadataHash || 'None'}
-                                    </div>
-                                </div>
-                                <div style="margin-top: 15px; padding: 10px; background: rgba(46,125,50,0.1); border-radius: 8px;">
-                                    <strong>🔒 Privacy Note:</strong> Only verification status is stored on blockchain. No personal documents or sensitive data.
-                                </div>
-                            </div>
-                        `;
-                    } catch (error) {
-                        resultHtml = `
-                            <div class="verification-card verified">
-                                <h4 style="color: #2e7d32;">✅ IDENTITY VERIFIED</h4>
-                                <p>This user has valid BID verification, but details are not accessible from your current role.</p>
-                            </div>
-                        `;
-                    }
+                    const bidData = await contract.getBID(userAddress);
+                    const timestamp = new Date(Number(bidData.timestamp) * 1000).toLocaleString();
+                    showModal('success', 'Identity Verified', `
+                        <p><strong>Status:</strong> <span class=\'status-success\'>ACTIVE & VALID</span></p>
+                        <p><strong>Verified By:</strong> ${bidData.issuer}</p>
+                        <p><strong>Verification Date:</strong> ${timestamp}</p>
+                        <p>This confirms the address holder has passed government identity verification.</p>
+                    `);
                 } else {
-                    resultHtml = `
-                        <div class="verification-card not-verified">
-                            <h4 style="color: #c62828; margin-bottom: 15px;">❌ IDENTITY NOT VERIFIED</h4>
-                            <p><strong>This wallet address has no valid BID verification.</strong></p>
-                            <div style="margin-top: 15px; padding: 15px; background: rgba(198,40,40,0.1); border-radius: 8px;">
-                                <strong>⚠️ Security Warning:</strong><br>
-                                • This user has not been verified by any authorized issuer<br>
-                                • Do not proceed with identity-sensitive operations<br>
-                                • Recommend user to get verified through proper channels
-                            </div>
-                        </div>
-                    `;
-                }
-                
-                document.getElementById('single-verification-result').innerHTML = resultHtml;
-                
-            } catch (error) {
-                console.error(error);
-                showStatus('❌ Error during verification: ' + error.message, 'not-verified');
-            }
-        }
-
-        // Quick check function for demo buttons
-        async function quickCheck(address) {
-            document.getElementById('verify-address').value = address;
-            await verifySingleUser();
-        }
-
-        // Add address to batch verification
-        function addBatchAddress() {
-            const batchContainer = document.getElementById('batch-addresses');
-            const newAddressDiv = document.createElement('div');
-            newAddressDiv.className = 'address-list';
-            newAddressDiv.innerHTML = `
-                <input type="text" placeholder="0x..." class="batch-address">
-                <button onclick="removeBatchAddress(this)">Remove</button>
-            `;
-            batchContainer.appendChild(newAddressDiv);
-        }
-
-        // Remove address from batch
-        function removeBatchAddress(button) {
-            button.parentElement.remove();
-        }
-
-        // Verify multiple users at once
-        async function verifyBatchUsers() {
-            try {
-                if (!contract) {
-                    alert('Please connect to contract first');
-                    return;
-                }
-
-                const addressInputs = document.querySelectorAll('.batch-address');
-                const addresses = Array.from(addressInputs)
-                    .map(input => input.value.trim())
-                    .filter(addr => addr.length > 0);
-
-                if (addresses.length === 0) {
-                    alert('Please enter at least one address');
-                    return;
-                }
-
-                showStatus(`🔄 Checking ${addresses.length} addresses on blockchain...`, 'info');
-
-                let resultsHtml = '<h4>📊 Batch Verification Results:</h4>';
-                
-                for (let i = 0; i < addresses.length; i++) {
-                    const address = addresses[i];
+                    // Check if it was never valid or just revoked
                     try {
-                        const isValid = await contract.isBIDValid(address);
-                        const status = isValid ? '✅ VERIFIED' : '❌ NOT VERIFIED';
-                        const statusClass = isValid ? 'verified' : 'not-verified';
-                        
-                        resultsHtml += `
-                            <div class="verification-card ${statusClass}" style="margin: 10px 0; padding: 15px;">
-                                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 15px; align-items: center;">
-                                    <div>
-                                        <strong>Address:</strong> <code>${address}</code>
-                                    </div>
-                                    <div>
-                                        <strong>${status}</strong>
-                                    </div>
-                                </div>
-                            </div>
-                        `;
-                    } catch (error) {
-                        resultsHtml += `
-                            <div class="verification-card not-verified" style="margin: 10px 0; padding: 15px;">
-                                <strong>Address:</strong> <code>${address}</code><br>
-                                <strong>❌ ERROR:</strong> ${error.message}
-                            </div>
-                        `;
+                        await contract.getBID(userAddress);
+                        showModal('error', 'Verification Revoked', `
+                            <p><strong>Status:</strong> <span class=\'status-error\'>REVOKED</span></p>
+                            <p>This address previously had a valid BID, but it has been revoked by the issuer.</p>
+                        `);
+                    } catch (e) { // Throws if no BID exists at all
+                         showModal('warning', 'Not Verified', `
+                            <p><strong>Status:</strong> <span class=\'status-warning\'>NOT FOUND</span></p>
+                            <p>No valid or revoked government verification exists for this address.</p>
+                        `);
                     }
                 }
-
-                document.getElementById('batch-verification-results').innerHTML = resultsHtml;
-                showStatus('✅ Batch verification complete!', 'verified');
-                
             } catch (error) {
+                showModal('error', 'Verification Failed', 'An unexpected error occurred during the check.');
                 console.error(error);
-                showStatus('❌ Batch verification failed: ' + error.message, 'not-verified');
             }
         }
 
-        // Utility function to show status messages
-        function showStatus(message, type) {
-            const statusDiv = document.getElementById('transaction-status');
-            statusDiv.innerHTML = `<div class="status ${type}">${message}</div>`;
+        function quickCheck(address) {
+            document.getElementById('verify-address').value = address;
+            verifySingleUser();
         }
 
-        // Auto-connect if wallet was previously connected
+        function showModal(type, title, message) {
+            modal.style.display = 'flex';
+            modal.className = 'modal-overlay'; 
+            void modal.offsetWidth; 
+            modal.classList.add('visible');
+
+            const header = document.getElementById('modal-header');
+            header.className = `modal-header ${type}`;
+            modalTitle.textContent = title;
+            modalBody.innerHTML = message;
+        }
+
+        function closeModal() {
+            modal.classList.remove('visible');
+            setTimeout(() => { modal.style.display = 'none'; }, 300);
+        }
+
+        window.onclick = (event) => {
+            if (event.target == modal) closeModal();
+        }
+
+        if (window.ethereum) {
+            window.ethereum.on('accountsChanged', (accounts) => accounts.length > 0 ? connectWallet() : location.reload());
+            window.ethereum.on('chainChanged', () => location.reload());
+        }
+        
         window.addEventListener('load', async () => {
-            if (typeof window.ethereum !== 'undefined') {
-                const accounts = await window.ethereum.request({ method: 'eth_accounts' });
-                if (accounts.length > 0) {
-                    connectWallet();
-                }
+            const accounts = await window.ethereum?.request({ method: 'eth_accounts' });
+            if (accounts && accounts.length > 0) {
+                await connectWallet();
+            }
+             // Auto-load contract from file if it exists, for verifier convenience
+            try {
+                const response = await fetch('./contract-info.json');
+                const contractInfo = await response.json();
+                document.getElementById('contract-address').value = contractInfo.contractAddress;
+                await loadContract();
+            } catch (error) {
+                // No file found, do nothing
             }
         });
 
-        // Listen for account/network changes
-        if (window.ethereum) {
-            window.ethereum.on('accountsChanged', function (accounts) {
-                if (accounts.length === 0) {
-                    location.reload();
-                } else {
-                    connectWallet();
-                }
-            });
-
-            window.ethereum.on('chainChanged', function (chainId) {
-                location.reload();
-            });
-        }
     </script>
 </body>
 </html>

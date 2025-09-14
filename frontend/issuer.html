@@ -1,124 +1,161 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BID System - Government Issuer Dashboard</title>
+    <title>Government BID System - Issuer Portal</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.1/ethers.umd.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="issuer.css">
 </head>
 <body>
+    <div class="background-overlay"></div>
     <div class="container">
-        <div class="header">
-            <h1><span>🏛️</span> Government BID System</h1>
-            <p>Blockchain Identity Verification - Official Issuer Portal</p>
-            <div class="gov-badge"><span>🔐</span> AUTHORIZED GOVERNMENT ISSUER</div>
-        </div>
+        <header class="header">
+            <div class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5L12 1zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"></path>
+                </svg>
+                <h1>GOVERNMENT BID PORTAL</h1>
+            </div>
+            <p class="subtitle">Blockchain Identity - Official Issuer Dashboard</p>
+        </header>
 
-        <div class="content">
-            <!-- Wallet Connection Section -->
-            <div class="section">
-                <h3><span>🦊</span> Wallet Connection</h3>
-                <div id="wallet-status" class="info">Connect your government wallet to begin</div>
+        <main class="content">
+            <!-- Wallet Connection -->
+            <section class="card animated">
+                <div class="card-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-8h10V8H12v2zm0 4h10v-2H12v2z"></path></svg>
+                    <h3>WALLET CONNECTION</h3>
+                </div>
                 <div class="wallet-info" id="wallet-info" style="display: none;">
-                    <strong>Government Account:</strong> <span id="account-address"></span><br>
-                    <strong>Balance:</strong> <span id="account-balance"></span> MATIC<br>
-                    <strong>Network:</strong> <span id="network-name"></span>
+                    <p><strong>Account:</strong> <span id="account-address"></span></p>
+                    <p><strong>Balance:</strong> <span id="account-balance"></span> MATIC</p>
+                    <p><strong>Network:</strong> <span id="network-name"></span></p>
                 </div>
-                <button onclick="connectWallet()">Connect Government Wallet</button>
-                <button onclick="switchToAmoy()">Switch to Polygon Amoy</button>
-            </div>
+                <div class="button-group">
+                    <button onclick="connectWallet()" id="connect-wallet-btn">
+                        <span class="btn-text">Connect Wallet</span>
+                        <span class="ripple"></span>
+                    </button>
+                    <button onclick="switchToAmoy()" class="secondary">
+                        <span class="btn-text">Switch to Amoy</span>
+                        <span class="ripple"></span>
+                    </button>
+                </div>
+            </section>
 
-            <!-- Contract Setup Section -->
-            <div class="section">
-                <h3><span>📄</span> Contract Configuration</h3>
+            <!-- Contract Configuration -->
+            <section class="card animated">
+                <div class="card-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M15 4v2h3v12h-3v2h5V4zM4 20h5v-2H6V6h3V4H4z"></path></svg>
+                    <h3>CONTRACT CONFIGURATION</h3>
+                </div>
                 <div class="form-group">
-                    <label>BID Registry Contract Address:</label>
+                    <label for="contract-address">BID Registry Contract Address</label>
                     <input type="text" id="contract-address" placeholder="0x...">
-                    <small>Enter your deployed BIDRegistry contract address</small>
                 </div>
-                <button onclick="loadContract()">Connect to Contract</button>
-                <button onclick="loadFromFile()">Auto-Load from Deployment</button>
-                
-                <div class="contract-info" id="contract-info" style="display: none;">
-                    <strong>Contract Status:</strong> <span id="contract-status"></span><br>
-                    <strong>You are Owner:</strong> <span id="is-owner"></span><br>
-                    <strong>You are Authorized Issuer:</strong> <span id="is-issuer"></span><br>
-                    <strong>Contract Address:</strong> <span id="connected-address"></span>
+                <div class="button-group">
+                    <button onclick="loadContract()">
+                        <span class="btn-text">Load Contract</span>
+                        <span class="ripple"></span>
+                    </button>
+                    <button onclick="loadFromFile()" class="secondary">
+                        <span class="btn-text">Auto-Load</span>
+                        <span class="ripple"></span>
+                    </button>
                 </div>
-            </div>
+                <div id="contract-info" class="status-box" style="display: none;"></div>
+            </section>
 
-            <!-- Issue BID Section -->
-            <div class="section">
-                <h3><span>✅</span> Issue Blockchain Identity Verification</h3>
-                <div class="form-group">
-                    <label>Citizen Wallet Address:</label>
-                    <input type="text" id="user-address" placeholder="0x742d35Cc6634C0532925a3b8D8C1C1b2c0b7c4d5">
+            <!-- Issue BID -->
+            <section class="card animated">
+                <div class="card-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path></svg>
+                    <h3>ISSUE BLOCKCHAIN IDENTITY</h3>
                 </div>
                 <div class="form-group">
-                    <label>Citizen Information (will be hashed for privacy):</label>
+                    <label for="user-address">Citizen Wallet Address</label>
+                    <input type="text" id="user-address" placeholder="0x...">
+                </div>
+                <div class="form-group">
+                    <label for="personal-info">Citizen Information (Hashed for Privacy)</label>
                     <input type="text" id="personal-info" placeholder="John Doe|GOVT123456|1990-01-01">
-                    <small>Format: Full Name|Government ID|Date of Birth (YYYY-MM-DD)</small>
                 </div>
                 <div class="form-group">
-                    <label>Document Metadata Hash (IPFS/Optional):</label>
-                    <input type="text" id="metadata-hash" placeholder="QmExampleDocumentHash123...">
-                    <small>IPFS hash of supporting documents (optional)</small>
+                    <label for="metadata-hash">Document Metadata Hash (Optional)</label>
+                    <input type="text" id="metadata-hash" placeholder="Qm...">
                 </div>
-                
-                <div id="gas-estimation" class="gas-estimate" style="display: none;">
-                    <strong><span>⛽</span> Estimated Gas Cost:</strong> <span id="gas-cost"></span> MATIC
+                <div class="button-group">
+                    <button onclick="issueBID()" id="issue-btn">
+                        <span class="btn-text">Issue Verification</span>
+                        <span class="ripple"></span>
+                    </button>
+                     <button onclick="fillDemoData()" class="secondary">
+                        <span class="btn-text">Demo Data</span>
+                        <span class="ripple"></span>
+                    </button>
                 </div>
+            </section>
+            
+            <!-- Admin & Verification -->
+            <div class="card-deck">
+                <section class="card animated">
+                    <div class="card-header">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6-3c1.66 0 3 1.34 3 3v2H9V6c0-1.66 1.34-3 3-3zm3 11H9v-2h6v2zm3-4H9v-2h9v2z"></path></svg>
+                        <h3>QUICK VERIFICATION</h3>
+                    </div>
+                    <div class="form-group">
+                        <label for="check-address">Check Citizen Address</label>
+                        <input type="text" id="check-address" placeholder="0x...">
+                    </div>
+                    <div class="button-group">
+                        <button onclick="checkVerification()">
+                            <span class="btn-text">Check Status</span>
+                            <span class="ripple"></span>
+                        </button>
+                        <button onclick="revokeBID()" class="danger" id="revoke-btn" style="display: none;">
+                            <span class="btn-text">Revoke</span>
+                            <span class="ripple"></span>
+                        </button>
+                    </div>
+                </section>
                 
-                <button onclick="estimateGas()">Estimate Gas Cost</button>
-                <button onclick="issueBID()" id="issue-btn">Issue Government Verification</button>
-                
-                <div class="demo-addresses">
-                    <strong>Demo Citizen Addresses for Testing:</strong><br>
-                    <span>Alice: 0x742d35Cc6634C0532925a3b8D5dFcDaEec7BEA50</span><br>
-                    <span>Bob: 0x8ba1f109551bD432803012645Ac136c7136BB53F</span><br>
-                    <span>Charlie: 0xdD2FD4581271e230360230F9337D5c0430Bf44C0</span><br>
-                    <button onclick="fillDemoData()">Fill Demo Data</button>
-                </div>
+                <section class="card animated">
+                    <div class="card-header">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                        <h3>ADMINISTRATION</h3>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-issuer">Authorize New Issuer</label>
+                        <input type="text" id="new-issuer" placeholder="0x...">
+                    </div>
+                    <div class="button-group">
+                        <button onclick="addIssuer()">
+                            <span class="btn-text">Authorize</span>
+                            <span class="ripple"></span>
+                        </button>
+                    </div>
+                </section>
             </div>
-
-            <!-- Quick Verification Check -->
-            <div class="section">
-                <h3><span>🔍</span> Verification Status Checker</h3>
-                <div class="form-group">
-                    <label>Check Citizen Address:</label>
-                    <input type="text" id="check-address" placeholder="Enter wallet address to verify...">
-                </div>
-                <button onclick="checkVerification()">Check Verification Status</button>
-                <button onclick="revokeBID()" class="danger" id="revoke-btn" style="display: none;">Revoke Verification</button>
-                <div id="verification-result"></div>
-            </div>
-
-            <!-- Government Actions -->
-            <div class="section">
-                <h3><span>🏛️</span> Government Administration</h3>
-                <div class="form-group">
-                    <label>Add Authorized Issuer (Department/Agency):</label>
-                    <input type="text" id="new-issuer" placeholder="0x... (new department wallet)">
-                </div>
-                <button onclick="addIssuer()">Authorize New Issuer</button>
-                
-                <div class="info" style="margin-top: 15px;">
-                    <strong>Note:</strong> Only the contract owner can add new authorized issuers.
-                    This allows different government departments to issue verifications.
-                </div>
-            </div>
-
-            <!-- Transaction Status -->
-            <div id="transaction-status"></div>
-        </div>
+        </main>
     </div>
 
+    <!-- Modal for Status/Notifications -->
+    <div id="modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div id="modal-header" class="modal-header">
+                <h4 id="modal-title"></h4>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modal-body" class="modal-body">
+            </div>
+        </div>
+    </div>
     <script>
-        // Contract ABI
         const CONTRACT_ABI = [
             "function issueBID(address user, bytes32 hashedPersonalInfo, string memory metadataHash) external",
             "function isBIDValid(address user) external view returns (bool)",
@@ -131,412 +168,281 @@
             "event BIDRevoked(address indexed user, address indexed issuer, uint256 timestamp)"
         ];
 
-        let provider;
-        let signer;
-        let contract;
-        let userAccount;
-        let currentCheckAddress;
+        let provider, signer, contract, userAccount, currentCheckAddress;
 
-        // Auto-load contract from deployment file
+        const walletInfoEl = document.getElementById('wallet-info');
+        const accountAddressEl = document.getElementById('account-address');
+        const accountBalanceEl = document.getElementById('account-balance');
+        const networkNameEl = document.getElementById('network-name');
+        const connectWalletBtn = document.getElementById('connect-wallet-btn');
+        const contractInfoEl = document.getElementById('contract-info');
+        const issueBtn = document.getElementById('issue-btn');
+        const revokeBtn = document.getElementById('revoke-btn');
+        const modal = document.getElementById('modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+
         async function loadFromFile() {
             try {
                 const response = await fetch('./contract-info.json');
                 const contractInfo = await response.json();
-                
                 document.getElementById('contract-address').value = contractInfo.contractAddress;
-                showStatus(`📄 Contract info loaded! Deployed on block ${contractInfo.deploymentBlock}`, 'success');
-                
-                // Auto-load contract
+                showModal('info', 'Contract Info Loaded', `Found deployment on block ${contractInfo.deploymentBlock}. Ready to connect.`);
                 await loadContract();
-                
             } catch (error) {
-                console.error('Error loading contract info:', error);
-                showStatus('⚠️ No deployment file found. Please enter contract address manually.', 'warning');
+                showModal('error', 'File Not Found', 'No deployment file found. Please enter the contract address manually.');
             }
         }
 
-        // Connect to MetaMask
         async function connectWallet() {
             try {
-                if (typeof window.ethereum !== 'undefined') {
-                    provider = new ethers.BrowserProvider(window.ethereum);
-                    await provider.send("eth_requestAccounts", []);
-                    signer = await provider.getSigner();
-                    userAccount = await signer.getAddress();
-                    
-                    const balance = await provider.getBalance(userAccount);
-                    const network = await provider.getNetwork();
-                    
-                    // Check if on correct network
-                    if (Number(network.chainId) !== 80002) {
-                        document.getElementById('wallet-status').className = 'status warning';
-                        document.getElementById('wallet-status').textContent = '⚠️ Please switch to Polygon Amoy testnet';
-                        return;
-                    }
-                    
-                    document.getElementById('wallet-status').className = 'status success';
-                    document.getElementById('wallet-status').textContent = '✅ Government Wallet Connected!';
-                    
-                    document.getElementById('account-address').textContent = userAccount;
-                    document.getElementById('account-balance').textContent = Number(ethers.formatEther(balance)).toFixed(4);
-                    document.getElementById('network-name').textContent = network.name + ' (Chain ID: ' + network.chainId + ')';
-                    document.getElementById('wallet-info').style.display = 'block';
-                    
-                    // Try to auto-load contract
-                    await loadFromFile();
-                    
-                } else {
-                    document.getElementById('wallet-status').className = 'status error';
-                    document.getElementById('wallet-status').textContent = '❌ MetaMask not detected! Please install MetaMask browser extension.';
+                if (typeof window.ethereum === 'undefined') {
+                    throw new Error("MetaMask not detected! Please install it.");
                 }
+                provider = new ethers.BrowserProvider(window.ethereum);
+                signer = await provider.getSigner();
+                userAccount = await signer.getAddress();
+                
+                const balance = await provider.getBalance(userAccount);
+                const network = await provider.getNetwork();
+
+                if (Number(network.chainId) !== 80002) {
+                    showModal('warning', 'Wrong Network', 'Please switch to the Polygon Amoy testnet to proceed.');
+                    return;
+                }
+
+                walletInfoEl.style.display = 'block';
+                accountAddressEl.textContent = `${userAccount.slice(0, 6)}...${userAccount.slice(-4)}`;
+                accountBalanceEl.textContent = Number(ethers.formatEther(balance)).toFixed(4);
+                networkNameEl.textContent = network.name;
+                connectWalletBtn.querySelector('.btn-text').textContent = 'Wallet Connected';
+                connectWalletBtn.disabled = true;
+
+                await loadFromFile();
             } catch (error) {
-                console.error(error);
-                document.getElementById('wallet-status').className = 'status error';
-                document.getElementById('wallet-status').textContent = '❌ Error connecting wallet: ' + error.message;
+                showModal('error', 'Wallet Connection Failed', error.message);
             }
         }
 
-        // Switch to Polygon Amoy testnet
         async function switchToAmoy() {
             try {
                 await window.ethereum.request({
                     method: 'wallet_switchEthereumChain',
-                    params: [{ chainId: '0x13882' }], // 80002 in hex
+                    params: [{ chainId: '0x13882' }],
                 });
-                setTimeout(() => location.reload(), 1000);
             } catch (switchError) {
                 if (switchError.code === 4902) {
-                    try {
-                        await window.ethereum.request({
-                            method: 'wallet_addEthereumChain',
-                            params: [{
-                                chainId: '0x13882',
-                                chainName: 'Polygon Amoy Testnet',
-                                nativeCurrency: {
-                                    name: 'MATIC',
-                                    symbol: 'MATIC',
-                                    decimals: 18
-                                },
-                                rpcUrls: ['https://rpc-amoy.polygon.technology/'],
-                                blockExplorerUrls: ['https://amoy.polygonscan.com/']
-                            }]
-                        });
-                        setTimeout(() => location.reload(), 1000);
-                    } catch (addError) {
-                        console.error('Error adding network:', addError);
-                        showStatus('❌ Failed to add Polygon Amoy network', 'error');
-                    }
+                    await window.ethereum.request({
+                        method: 'wallet_addEthereumChain',
+                        params: [{
+                            chainId: '0x13882',
+                            chainName: 'Polygon Amoy Testnet',
+                            nativeCurrency: { name: 'MATIC', symbol: 'MATIC', decimals: 18 },
+                            rpcUrls: ['https://rpc-amoy.polygon.technology/'],
+                            blockExplorerUrls: ['https://amoy.polygonscan.com/']
+                        }]
+                    });
+                } else {
+                    showModal('error', 'Network Switch Failed', 'Could not switch to Polygon Amoy.');
                 }
             }
         }
 
-        // Load and connect to deployed contract
         async function loadContract() {
+            const contractAddress = document.getElementById('contract-address').value;
+            if (!ethers.isAddress(contractAddress)) {
+                showModal('error', 'Invalid Address', 'Please enter a valid contract address.');
+                return;
+            }
+            contract = new ethers.Contract(contractAddress, CONTRACT_ABI, signer);
             try {
-                const contractAddress = document.getElementById('contract-address').value;
-                if (!contractAddress || !ethers.isAddress(contractAddress)) {
-                    showStatus('❌ Please enter a valid contract address', 'error');
-                    return;
-                }
-
-                contract = new ethers.Contract(contractAddress, CONTRACT_ABI, signer);
-                
-                // Verify it's actually a BIDRegistry contract
                 const owner = await contract.owner();
                 const isOwner = userAccount.toLowerCase() === owner.toLowerCase();
                 const isAuthorizedIssuer = await contract.authorizedIssuers(userAccount);
-                
-                document.getElementById('contract-status').textContent = '✅ Connected & Verified';
-                document.getElementById('is-owner').textContent = isOwner ? 'Yes 👑' : 'No';
-                document.getElementById('is-issuer').textContent = isAuthorizedIssuer ? 'Yes ✅' : 'No ❌';
-                document.getElementById('connected-address').textContent = contractAddress;
-                document.getElementById('contract-info').style.display = 'block';
+
+                contractInfoEl.style.display = 'block';
+                contractInfoEl.className = `status-box ${isAuthorizedIssuer ? 'success' : 'error'}`;
+                contractInfoEl.innerHTML = `
+                    <p><strong>Status:</strong> Connected & Verified</p>
+                    <p><strong>Owner:</strong> ${isOwner ? 'Yes' : 'No'}</p>
+                    <p><strong>Authorized Issuer:</strong> ${isAuthorizedIssuer ? 'Yes' : 'No'}</p>
+                `;
 
                 if (!isAuthorizedIssuer) {
-                    showStatus('⚠️ Warning: Your account is not authorized to issue BIDs!', 'warning');
-                } else {
-                    showStatus('✅ Contract loaded! You can now issue government verifications.', 'success');
+                    showModal('warning', 'Authorization Warning', 'Your account is not an authorized issuer.');
                 }
-                
+
             } catch (error) {
-                console.error(error);
-                showStatus('❌ Error loading contract. Please check the address.', 'error');
+                showModal('error', 'Contract Load Failed', 'Could not connect to the contract. Check the address.');
             }
         }
 
-        // Estimate gas for BID issuance
-        async function estimateGas() {
-            try {
-                if (!contract) {
-                    showStatus('❌ Please connect to contract first', 'error');
-                    return;
-                }
-
-                const userAddress = document.getElementById('user-address').value;
-                const personalInfo = document.getElementById('personal-info').value;
-                const metadataHash = document.getElementById('metadata-hash').value || "QmDefaultHash";
-
-                if (!userAddress || !personalInfo) {
-                    showStatus('❌ Please fill in required fields first', 'error');
-                    return;
-                }
-
-                const hashedInfo = ethers.keccak256(ethers.toUtf8Bytes(personalInfo));
-                
-                const gasEstimate = await contract.issueBID.estimateGas(userAddress, hashedInfo, metadataHash);
-                const feeData = await provider.getFeeData();
-                const price = feeData.maxFeePerGas ?? feeData.gasPrice;
-                if (!price) throw new Error('Unable to fetch gas price');
-                const estimatedCost = gasEstimate * price;
-                document.getElementById('gas-cost').textContent = ethers.formatEther(estimatedCost);
-                document.getElementById('gas-estimation').style.display = 'block';
-                
-                showStatus('💰 Gas estimation complete!', 'success');
-                
-            } catch (error) {
-                console.error(error);
-                if (error.message.includes('BID already exists')) {
-                    showStatus('⚠️ This citizen already has a BID verification!', 'warning');
-                } else {
-                    showStatus('❌ Gas estimation failed: ' + error.message, 'error');
-                }
-            }
-        }
-
-        // Issue BID to citizen
         async function issueBID() {
+            if (!contract) {
+                showModal('error', 'Contract Not Loaded', 'Please connect to a contract first.');
+                return;
+            }
+            const userAddress = document.getElementById('user-address').value;
+            const personalInfo = document.getElementById('personal-info').value;
+            const metadataHash = document.getElementById('metadata-hash').value || "QmDefault";
+
+            if (!ethers.isAddress(userAddress) || !personalInfo) {
+                showModal('error', 'Invalid Input', 'Please provide a valid citizen address and information.');
+                return;
+            }
+
+            const hashedInfo = ethers.keccak256(ethers.toUtf8Bytes(personalInfo));
+            
+            issueBtn.disabled = true;
+            issueBtn.querySelector('.btn-text').textContent = 'Processing...';
+
             try {
-                if (!contract) {
-                    showStatus('❌ Please connect to contract first', 'error');
-                    return;
-                }
-
-                const userAddress = document.getElementById('user-address').value;
-                const personalInfo = document.getElementById('personal-info').value;
-                const metadataHash = document.getElementById('metadata-hash').value || "QmDefaultGovHash";
-
-                if (!userAddress || !personalInfo) {
-                    showStatus('❌ Please fill in required fields', 'error');
-                    return;
-                }
-
-                if (!ethers.isAddress(userAddress)) {
-                    showStatus('❌ Invalid wallet address format', 'error');
-                    return;
-                }
-
-                // Hash the personal information
-                const hashedInfo = ethers.keccak256(ethers.toUtf8Bytes(personalInfo));
-                
-                // Disable button during transaction
-                document.getElementById('issue-btn').disabled = true;
-                document.getElementById('issue-btn').textContent = 'Processing...';
-                
-                showStatus('🔄 Issuing government verification... Please confirm in MetaMask', 'info');
-                
+                showModal('info', 'Transaction Pending', 'Issuing verification. Please confirm in MetaMask.');
                 const tx = await contract.issueBID(userAddress, hashedInfo, metadataHash);
-                
-                showStatus('⏳ Transaction submitted. Waiting for blockchain confirmation...', 'info');
-                
+                showModal('info', 'Transaction Submitted', 'Waiting for blockchain confirmation...');
                 const receipt = await tx.wait();
-                
-                showStatus(`✅ Government verification issued successfully!<br>
-                    📄 Transaction: <a href="https://amoy.polygonscan.com/tx/${receipt.hash}" target="_blank">${receipt.hash}</a><br>
-                    🏛️ Citizen ${userAddress} is now government-verified!`, 'success');
-                
-                // Clear form
+                showModal('success', 'Verification Issued', `
+                    <p>Citizen ${userAddress.slice(0,6)}... is now verified.</p>
+                    <a href="https://amoy.polygonscan.com/tx/${receipt.hash}" target="_blank">View on Explorer</a>
+                `);
                 document.getElementById('user-address').value = '';
                 document.getElementById('personal-info').value = '';
                 document.getElementById('metadata-hash').value = '';
-                document.getElementById('gas-estimation').style.display = 'none';
-                
             } catch (error) {
-                console.error(error);
-                let errorMsg = 'Unknown error occurred';
-                
-                if (error.message.includes('BID already exists')) {
-                    errorMsg = 'This citizen already has a government verification!';
-                } else if (error.message.includes('Not an authorized issuer')) {
-                    errorMsg = 'Your account is not authorized to issue verifications!';
-                } else if (error.message.includes('user rejected')) {
-                    errorMsg = 'Transaction rejected by user';
-                } else if (error.message.includes('insufficient funds')) {
-                    errorMsg = 'Insufficient MATIC for gas fees';
-                } else {
-                    errorMsg = error.message;
-                }
-                
-                showStatus('❌ Error: ' + errorMsg, 'error');
+                const errorMsg = extractErrorMessage(error);
+                showModal('error', 'Issuance Failed', errorMsg);
             } finally {
-                // Re-enable button
-                document.getElementById('issue-btn').disabled = false;
-                document.getElementById('issue-btn').textContent = 'Issue Government Verification';
+                issueBtn.disabled = false;
+                issueBtn.querySelector('.btn-text').textContent = 'Issue Verification';
             }
         }
 
-        // Check verification status
         async function checkVerification() {
+            if (!contract) {
+                showModal('error', 'Contract Not Loaded', 'Please load a contract first.');
+                return;
+            }
+            const checkAddress = document.getElementById('check-address').value;
+            if (!ethers.isAddress(checkAddress)) {
+                showModal('error', 'Invalid Address', 'Please provide a valid address to check.');
+                return;
+            }
+            currentCheckAddress = checkAddress;
+
             try {
-                if (!contract) {
-                    showStatus('❌ Please connect to contract first', 'error');
-                    return;
-                }
-
-                const checkAddress = document.getElementById('check-address').value;
-                if (!checkAddress || !ethers.isAddress(checkAddress)) {
-                    showStatus('❌ Please enter a valid address', 'error');
-                    return;
-                }
-
-                currentCheckAddress = checkAddress;
                 const isValid = await contract.isBIDValid(checkAddress);
-                
-                let resultHtml = '';
                 if (isValid) {
-                    // Get detailed information
                     const bidData = await contract.getBID(checkAddress);
-                    const timestamp = new Date(Number(bidData.timestamp) * 1000);
-                    
-                    resultHtml = `
-                        <div class="status success">
-                            <strong>✅ GOVERNMENT VERIFIED CITIZEN</strong><br>
-                            <strong>Verified by:</strong> ${bidData.issuer}<br>
-                            <strong>Verification Date:</strong> ${timestamp.toLocaleString()}<br>
-                            <strong>Status:</strong> ${bidData.isValid ? 'Active ✅' : 'Revoked ❌'}<br>
-                            <strong>Document Hash:</strong> ${bidData.metadataHash}
-                        </div>
-                    `;
-                    
-                    // Show revoke button if valid
-                    document.getElementById('revoke-btn').style.display = bidData.isValid ? 'inline-block' : 'none';
+                    const timestamp = new Date(Number(bidData.timestamp) * 1000).toLocaleString();
+                    showModal('success', 'Verification Found', `
+                        <p><strong>Status:</strong> Verified</p>
+                        <p><strong>Issuer:</strong> ${bidData.issuer.slice(0, 6)}...</p>
+                        <p><strong>Date:</strong> ${timestamp}</p>
+                    `);
+                    revokeBtn.style.display = 'inline-block';
                 } else {
-                    resultHtml = `
-                        <div class="status error">
-                            <strong>❌ NOT GOVERNMENT VERIFIED</strong><br>
-                            This citizen has no valid government verification on the blockchain.
-                        </div>
-                    `;
-                    document.getElementById('revoke-btn').style.display = 'none';
+                    showModal('warning', 'Verification Not Found', 'This address does not have a valid BID.');
+                    revokeBtn.style.display = 'none';
                 }
-                
-                document.getElementById('verification-result').innerHTML = resultHtml;
-                
             } catch (error) {
-                console.error(error);
-                if (error.message.includes('BID not found')) {
-                    document.getElementById('verification-result').innerHTML = `
-                        <div class="status error">
-                            <strong>❌ NO VERIFICATION FOUND</strong><br>
-                            This address has never been verified.
-                        </div>
-                    `;
+                 if (error.message.includes('BID not found')) {
+                   showModal('warning', 'Verification Not Found', 'This address has never been verified.');
                 } else {
-                    showStatus('❌ Error checking verification: ' + error.message, 'error');
+                    showModal('error', 'Check Failed', extractErrorMessage(error));
                 }
+                revokeBtn.style.display = 'none';
             }
         }
 
-        // Revoke BID
         async function revokeBID() {
+            if (!currentCheckAddress) return;
+            if (!confirm(`Are you sure you want to revoke verification for ${currentCheckAddress}? This action is irreversible.`)) return;
+
             try {
-                if (!currentCheckAddress) {
-                    showStatus('❌ No address selected for revocation', 'error');
-                    return;
-                }
-
-                if (!confirm(`Are you sure you want to revoke government verification for ${currentCheckAddress}?`)) {
-                    return;
-                }
-
-                showStatus('🔄 Revoking verification...', 'info');
-                
+                showModal('info', 'Revocation Pending', 'Revoking verification...');
                 const tx = await contract.revokeBID(currentCheckAddress);
                 await tx.wait();
-                
-                showStatus('✅ Government verification revoked successfully!', 'success');
-                
-                // Refresh verification status
-                await checkVerification();
-                
+                showModal('success', 'Revocation Complete', `Verification for ${currentCheckAddress.slice(0, 6)}... has been revoked.`);
+                revokeBtn.style.display = 'none';
             } catch (error) {
-                console.error(error);
-                showStatus('❌ Error revoking verification: ' + error.message, 'error');
+                showModal('error', 'Revocation Failed', extractErrorMessage(error));
             }
         }
-
-        // Add authorized issuer
+        
         async function addIssuer() {
-            try {
-                const newIssuer = document.getElementById('new-issuer').value;
-                if (!newIssuer || !ethers.isAddress(newIssuer)) {
-                    showStatus('❌ Please enter a valid issuer address', 'error');
-                    return;
-                }
+            if (!contract) return;
+            const newIssuer = document.getElementById('new-issuer').value;
+            if (!ethers.isAddress(newIssuer)) {
+                 showModal('error', 'Invalid Address', 'Please provide a valid address for the new issuer.');
+                return;
+            }
 
-                showStatus('🔄 Adding authorized issuer...', 'info');
-                
+            try {
+                showModal('info', 'Authorization Pending', 'Adding new issuer...');
                 const tx = await contract.addAuthorizedIssuer(newIssuer);
                 await tx.wait();
-                
-                showStatus(`✅ New issuer authorized: ${newIssuer}`, 'success');
+                showModal('success', 'Issuer Added', `Address ${newIssuer.slice(0,6)}... is now an authorized issuer.`);
                 document.getElementById('new-issuer').value = '';
-                
             } catch (error) {
-                console.error(error);
-                let errorMsg = error.message;
-                if (errorMsg.includes('Only owner')) {
-                    errorMsg = 'Only the contract owner can add new issuers!';
-                } else if (errorMsg.includes('already authorized')) {
-                    errorMsg = 'This address is already an authorized issuer!';
-                }
-                showStatus('❌ Error: ' + errorMsg, 'error');
+                showModal('error', 'Authorization Failed', extractErrorMessage(error));
             }
         }
 
-        // Fill demo data for testing
         function fillDemoData() {
             document.getElementById('user-address').value = '0x742d35Cc6634C0532925a3b8D8C1C1b2c0b7c4d5';
             document.getElementById('personal-info').value = 'Alice Johnson|GOVT789123|1992-05-15';
             document.getElementById('metadata-hash').value = 'QmDemoDocumentHash123ABC';
         }
-
-        // Utility function to show status messages
-        function showStatus(message, type) {
-            const statusDiv = document.getElementById('transaction-status');
-            statusDiv.innerHTML = `<div class="status ${type}">${message}</div>`;
-            
-            // Auto-hide success messages after 8 seconds
-            if (type === 'success') {
-                setTimeout(() => {
-                    statusDiv.innerHTML = '';
-                }, 8000);
+        
+        function extractErrorMessage(error) {
+            if (error.data && error.data.message) {
+                return error.data.message;
             }
+            if(error.message.includes('user rejected transaction')) return 'Transaction rejected by user.';
+            if(error.message.includes('insufficient funds')) return 'Insufficient funds for transaction.';
+            if(error.message.includes('BID already exists')) return 'This address already has a valid BID.';
+            if(error.message.includes('Not an authorized issuer')) return 'Your account is not authorized for this action.';
+            if(error.message.includes('Only owner can call this')) return 'This action is restricted to the contract owner.';
+            return 'An unknown error occurred.';
         }
 
-        // Auto-connect if wallet was previously connected
+        function showModal(type, title, message) {
+            modal.style.display = 'flex';
+            modal.className = 'modal-overlay'; // Reset classes
+            void modal.offsetWidth; // Trigger reflow
+            modal.classList.add('visible');
+
+            const header = document.getElementById('modal-header');
+            header.className = `modal-header ${type}`;
+            modalTitle.textContent = title;
+            modalBody.innerHTML = message;
+        }
+
+        function closeModal() {
+            modal.classList.remove('visible');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+        
+        if (window.ethereum) {
+            window.ethereum.on('accountsChanged', (accounts) => accounts.length > 0 ? connectWallet() : location.reload());
+            window.ethereum.on('chainChanged', () => location.reload());
+        }
+
         window.addEventListener('load', async () => {
-            if (typeof window.ethereum !== 'undefined') {
-                const accounts = await window.ethereum.request({ method: 'eth_accounts' });
-                if (accounts.length > 0) {
-                    await connectWallet();
-                }
+            const accounts = await window.ethereum?.request({ method: 'eth_accounts' });
+            if (accounts && accounts.length > 0) {
+                await connectWallet();
             }
         });
-
-        // Listen for account changes
-        if (window.ethereum) {
-            window.ethereum.on('accountsChanged', function (accounts) {
-                if (accounts.length === 0) {
-                    location.reload();
-                } else {
-                    connectWallet();
-                }
-            });
-
-            window.ethereum.on('chainChanged', function (chainId) {
-                location.reload();
-            });
-        }
     </script>
 </body>
 </html>
+
