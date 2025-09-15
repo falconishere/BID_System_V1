@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BID System - User Portal</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.1/ethers.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="user.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="nav-brand">
+                <i class="fas fa-user"></i>
+                <h1>User Portal</h1>
+            </div>
+            <div class="nav-actions">
+                <button class="nav-btn" onclick="goToLanding()"><i class="fas fa-home"></i> Back to Home</button>
+                <div class="wallet-status" id="walletStatus">
+                    <i class="fas fa-wallet"></i>
+                    <span>Not Connected</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="connectionScreen" class="connection-screen">
+            <div class="welcome-card">
+                <i class="fas fa-shield-alt welcome-icon"></i>
+                <h2>Your Digital Identity Awaits</h2>
+                <p>Connect your wallet to access and manage your secure Blockchain Identity Document (BID).</p>
+                <div class="connection-flow">
+                    <div class="flow-step">
+                        <div class="step-header">
+                            <div class="step-number">1</div>
+                            <h3>Connect Wallet</h3>
+                        </div>
+                        <button class="action-btn" id="connectWalletBtn"><i class="fab fa-ethereum"></i> Connect MetaMask</button>
+                    </div>
+                    <div class="flow-step">
+                        <div class="step-header">
+                            <div class="step-number">2</div>
+                            <h3>Load Contract</h3>
+                        </div>
+                        <div class="input-group">
+                           <input type="text" id="contractAddress" placeholder="Enter contract address">
+                            <button class="secondary-btn" id="autoLoadBtn">Auto-Load</button>
+                        </div>
+                        <button class="action-btn" id="loadContractBtn" disabled><i class="fas fa-sync"></i> Load BID Contract</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="userDashboard" class="user-dashboard" style="display: none;">
+            <div class="status-card" id="statusCard">
+                <div class="status-header">
+                    <div class="status-icon" id="statusIcon"></div>
+                    <h2 id="statusTitle">BID Status</h2>
+                    <button class="refresh-btn" id="refreshBtn"><i class="fas fa-sync-alt"></i></button>
+                </div>
+                <p id="statusDescription">Loading your BID information...</p>
+                <div class="status-details" id="statusDetails" style="display: none;">
+                    <div class="detail-item"><i class="fas fa-user-circle"></i><strong>Your Address:</strong> <span id="userAddressDisplay"></span></div>
+                    <div class="detail-item"><i class="fas fa-stamp"></i><strong>Issued By:</strong> <span id="issuerDisplay"></span></div>
+                    <div class="detail-item"><i class="fas fa-calendar-alt"></i><strong>Issue Date:</strong> <span id="issueDateDisplay"></span></div>
+                </div>
+            </div>
+
+            <div class|="action-grid">
+                <div class="action-card">
+                    <div class="card-header">
+                        <i class="fas fa-qrcode"></i>
+                        <h3>Verification QR Code</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Generate a QR code for quick, on-the-spot identity verification.</p>
+                        <div class="qr-container" id="qrContainer">
+                            <canvas id="qrCanvas"></canvas>
+                        </div>
+                        <button class="action-btn" id="generateQRBtn" disabled><i class="fas fa-cogs"></i> Generate</button>
+                    </div>
+                </div>
+                <div class="action-card">
+                    <div class="card-header">
+                        <i class="fas fa-file-pdf"></i>
+                        <h3>Official Certificate</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Download a formal PDF copy of your BID for official use.</p>
+                        <div class="certificate-preview">
+                           <i class="fas fa-award"></i>
+                           <p>BID Certificate</p>
+                        </div>
+                        <button class="action-btn" id="downloadCertBtn" disabled><i class="fas fa-download"></i> Download PDF</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="loadingModal">
+        <div class="modal-content">
+            <div class="loading-spinner"></div>
+            <h3 id="loadingMessage">Processing...</h3>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="qrModal">
+        <div class="modal-content qr-modal">
+            <button class="close-btn" onclick="closeQRModal()"><i class="fas fa-times"></i></button>
+            <h3>Your BID QR Code</h3>
+            <p>Share this for verification.</p>
+            <canvas id="qrModalCanvas"></canvas>
+            <button class="action-btn" id="downloadQRBtn"><i class="fas fa-download"></i> Download QR</button>
+        </div>
+    </div>
+
+    <script src="user.js"></script>
+    <script>
+        function goToLanding() { window.location.href = 'landing.html'; }
+        function closeQRModal() { document.getElementById('qrModal').style.display = 'none'; }
+    </script>
+</body>
+</html>

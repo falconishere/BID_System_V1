@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BID System - Admin Portal</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.1/ethers.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="nav-brand">
+                <i class="fas fa-user-shield"></i>
+                <h1>Admin Portal</h1>
+            </div>
+            <div class="nav-actions">
+                <button class="nav-btn" onclick="goToLanding()"><i class="fas fa-home"></i> Back to Home</button>
+                <div class="wallet-status" id="walletStatus">
+                    <i class="fas fa-wallet"></i>
+                    <span>Not Connected</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="authScreen" class="auth-screen">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <i class="fas fa-lock"></i>
+                    <h2>Admin Authentication</h2>
+                    <p>Connect your wallet and verify ownership to proceed.</p>
+                </div>
+
+                <div class="auth-steps">
+                    <div class="step-card" id="step1">
+                        <div class="step-header">
+                            <div class="step-number">1</div>
+                            <h3>Connect Wallet</h3>
+                        </div>
+                        <p>Connect your MetaMask wallet to begin the verification process.</p>
+                        <button class="action-btn" id="connectWalletBtn"><i class="fab fa-ethereum"></i> Connect MetaMask</button>
+                    </div>
+
+                    <div class="step-card" id="step2">
+                        <div class="step-header">
+                            <div class="step-number">2</div>
+                            <h3>Load Contract</h3>
+                        </div>
+                        <p>Load the BID Registry contract to verify your ownership status.</p>
+                        <div class="form-group">
+                            <label for="contractAddress"><i class="fas fa-file-contract"></i> Contract Address</label>
+                            <div class="input-group">
+                                <input type="text" id="contractAddress" placeholder="Enter contract address">
+                                <button class="secondary-btn" id="autoLoadBtn">Auto-Load</button>
+                            </div>
+                        </div>
+                        <button class="action-btn" id="loadContractBtn" disabled><i class="fas fa-sync"></i> Load Contract</button>
+                    </div>
+
+                    <div class="step-card" id="step3">
+                        <div class="step-header">
+                            <div class="step-number">3</div>
+                            <h3>Verify Ownership</h3>
+                        </div>
+                        <p>Confirm that your connected wallet is the designated owner of the contract.</p>
+                        <button class="action-btn" id="verifyOwnershipBtn" disabled><i class="fas fa-check-circle"></i> Verify Ownership</button>
+                        <div class="verification-result" id="verificationResult"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="adminDashboard" class="admin-dashboard" style="display: none;">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-id-card"></i></div>
+                    <div class="stat-content">
+                        <h3 id="totalBIDs">Loading...</h3>
+                        <p>Total BIDs Issued</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-users-cog"></i></div>
+                    <div class="stat-content">
+                        <h3 id="totalIssuers">Loading...</h3>
+                        <p>Authorized Issuers</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="management-card">
+                <div class="card-header">
+                    <i class="fas fa-tasks"></i>
+                    <h3>Issuer Management</h3>
+                </div>
+                <div class="card-content">
+                    <div class="function-section">
+                        <h4><i class="fas fa-user-plus"></i> Add Authorized Issuer</h4>
+                        <div class="form-group">
+                            <input type="text" id="newIssuerAddress" placeholder="Enter issuer address (0x...)">
+                        </div>
+                        <button class="admin-btn success-btn" id="addIssuerBtn"><i class="fas fa-plus-circle"></i> Add Issuer</button>
+                    </div>
+                    <div class="function-section">
+                        <h4><i class="fas fa-user-minus"></i> Remove Authorized Issuer</h4>
+                        <div class="form-group">
+                            <input type="text" id="removeIssuerAddress" placeholder="Enter issuer address (0x...)">
+                        </div>
+                        <button class="admin-btn danger-btn" id="removeIssuerBtn"><i class="fas fa-minus-circle"></i> Remove Issuer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="loadingModal">
+        <div class="modal-content">
+            <div class="loading-spinner"></div>
+            <h3 id="loadingMessage">Processing...</h3>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+    <script>
+        function goToLanding() { window.location.href = 'landing.html'; }
+    </script>
+</body>
+</html>

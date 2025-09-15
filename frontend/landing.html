@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BID System - Blockchain Identity Document System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <h1>BID System</h1>
+            </div>
+            <p class="subtitle">Blockchain Identity Document System</p>
+            <p class="description">Secure, decentralized identity verification using blockchain technology</p>
+        </header>
+
+        <section class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-user-secret"></i>
+                </div>
+                <h3>Privacy-Focused</h3>
+                <p>Only hashed personal information stored, never raw sensitive data</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-cubes"></i>
+                </div>
+                <h3>Decentralized</h3>
+                <p>No central authority required, blockchain-based verification</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Immutable</h3>
+                <p>Tamper-proof identity records stored permanently on blockchain</p>
+            </div>
+        </section>
+
+        <section class="portal-selection">
+            <h2>Access Your Portal</h2>
+            <div class="portal-grid">
+                <div class="portal-card admin-card" onclick="goToPortal('admin')">
+                    <div class="portal-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3>Admin Portal</h3>
+                    <p>System administration and issuer management</p>
+                    <div class="access-note">Contract Owner Only</div>
+                </div>
+
+                <div class="portal-card issuer-card" onclick="goToPortal('issuer')">
+                    <div class="portal-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Issuer Portal</h3>
+                    <p>Government & authorized entity operations</p>
+                    <div class="access-note">Authorized Issuers Only</div>
+                </div>
+
+                <div class="portal-card user-card" onclick="goToPortal('user')">
+                    <div class="portal-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>User Portal</h3>
+                    <p>Check and manage your BID status</p>
+                    <div class="access-note">Connect Your Wallet</div>
+                </div>
+
+                <div class="portal-card verifier-card" onclick="goToPortal('verifier')">
+                    <div class="portal-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Verifier Portal</h3>
+                    <p>Verify identities for service providers</p>
+                    <div class="access-note">Public Access</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function goToPortal(portalType) {
+            const portals = {
+                'admin': 'admin.html',
+                'issuer': 'issuer.html',
+                'user': 'user.html',
+                'verifier': 'verifier.html'
+            };
+            if (portals[portalType]) {
+                window.location.href = portals[portalType];
+            }
+        }
+    </script>
+</body>
+</html>
